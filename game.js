@@ -51,10 +51,11 @@ class Game {
     constructor(canvasId) {
         this.bricks = [];
         this.score = 0;
-        this.lives = 3;
         this.isRunning = false;
         this.isPaused = false;
         this.animationId = null;
+        this.INITIAL_LIVES = 5;
+        this.lives = this.INITIAL_LIVES;
         this.BRICK_ROWS = 5;
         this.BRICK_COLS = 9;
         this.BRICK_WIDTH = 75;
@@ -77,6 +78,7 @@ class Game {
         this.paddle = new Paddle((this.canvas.width - 100) / 2, this.canvas.height - 20, 100, 10);
         this.initBricks();
         this.setupEventListeners();
+        this.updateUI();
     }
     initBricks() {
         for (let row = 0; row < this.BRICK_ROWS; row++) {
@@ -129,7 +131,7 @@ class Game {
     }
     reset() {
         this.score = 0;
-        this.lives = 3;
+        this.lives = this.INITIAL_LIVES;
         this.ball = new Ball(this.canvas.width / 2, this.canvas.height - 30, 10);
         this.paddle = new Paddle((this.canvas.width - 100) / 2, this.canvas.height - 20, 100, 10);
         this.bricks = [];

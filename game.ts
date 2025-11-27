@@ -89,10 +89,12 @@ class Game {
     private paddle: Paddle;
     private bricks: Brick[][] = [];
     private score: number = 0;
-    private lives: number = this.INITIAL_LIVES;
     private isRunning: boolean = false;
     private isPaused: boolean = false;
     private animationId: number | null = null;
+
+    private readonly INITIAL_LIVES = 5;
+    private lives: number = this.INITIAL_LIVES;
 
     private readonly BRICK_ROWS = 5;
     private readonly BRICK_COLS = 9;
@@ -101,8 +103,6 @@ class Game {
     private readonly BRICK_PADDING = 10;
     private readonly BRICK_OFFSET_TOP = 30;
     private readonly BRICK_OFFSET_LEFT = 30;
-
-    private readonly INITIAL_LIVES = 5;
 
     private readonly COLORS = ['#FF6B6B', '#4ECDC4', '#45B7D1', '#FFA07A', '#98D8C8'];
 
