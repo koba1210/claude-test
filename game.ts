@@ -89,7 +89,7 @@ class Game {
     private paddle: Paddle;
     private bricks: Brick[][] = [];
     private score: number = 0;
-    private lives: number = 3;
+    private lives: number = this.INITIAL_LIVES;
     private isRunning: boolean = false;
     private isPaused: boolean = false;
     private animationId: number | null = null;
@@ -101,6 +101,8 @@ class Game {
     private readonly BRICK_PADDING = 10;
     private readonly BRICK_OFFSET_TOP = 30;
     private readonly BRICK_OFFSET_LEFT = 30;
+
+    private readonly INITIAL_LIVES = 5;
 
     private readonly COLORS = ['#FF6B6B', '#4ECDC4', '#45B7D1', '#FFA07A', '#98D8C8'];
 
@@ -118,6 +120,7 @@ class Game {
 
         this.initBricks();
         this.setupEventListeners();
+        this.updateUI();
     }
 
     private initBricks(): void {
@@ -178,7 +181,7 @@ class Game {
 
     private reset(): void {
         this.score = 0;
-        this.lives = 3;
+        this.lives = this.INITIAL_LIVES;
         this.ball = new Ball(this.canvas.width / 2, this.canvas.height - 30, 10);
         this.paddle = new Paddle(
             (this.canvas.width - 100) / 2,
